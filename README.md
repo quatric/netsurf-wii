@@ -25,3 +25,11 @@ Further documentation
 * [Developer documentation](https://www.netsurf-browser.org/developers/)
 * [Developer wiki](https://wiki.netsurf-browser.org/Documentation/)
 * [Code style guide](https://www.netsurf-browser.org/developers/StyleGuide.pdf)
+
+
+---
+
+## Contact
+
+- Email: quatricsoftware@gmail.com
+- Discord: https://discord.gg/GDsUqK498S
