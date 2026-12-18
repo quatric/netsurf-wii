@@ -51,10 +51,18 @@ static u32 ask(const char *status, int timeout_ms)
 }
 
 /* exported function documented in framebuffer/wii_update.h */
+/* Crash reports go here, only if the user presses A after a crash */
+#define CRASH_DSN                                                              \
+	"https://729dc17a7867b213d9611de528a8d77d@o107347.ingest.us.sentry.io/4512624664969216"
+
 void wii_update_start(const char *argv0)
 {
 	WIIUPDATE_SetAppPath(argv0);
 	started = WIIUPDATE_Start("quatric", "netsurf-wii", APP_VERSION) == 0;
+	WIIUPDATE_CrashInit("netsurf-wii",
+			    APP_VERSION,
+			    CRASH_DSN,
+			    NULL); /* the update popup asks first */
 }
 
 static void install(void)
