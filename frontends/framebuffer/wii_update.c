@@ -101,16 +101,43 @@ static void install(void)
 	ask(status, 4000);
 }
 
+/* Offer to send the report of a crash in an earlier run. A sends, B deletes
+ * it; with no answer it is kept and asked about again next start. */
+static void offer_crash_report(void)
+{
+	u32 down;
+	int st;
+
+	if (!WIIUPDATE_CrashPending())
+		return;
+	down = ask("NetSurf crashed last time. A: Send report (with your IP)  B: No",
+		   OFFER_WAIT_MS);
+	if (down & WPAD_BUTTON_B) {
+		WIIUPDATE_CrashDiscard();
+		return;
+	}
+	if (!(down & WPAD_BUTTON_A))
+		return;
+	wii_loading_status("Sending the crash report", true);
+	WIIUPDATE_Wait(CHECK_WAIT_MS); /* let the update check finish first */
+	st = WIIUPDATE_CrashSend();
+	ask((st >= 200 && st < 300) ? "Crash report sent. Thank you."
+				    : "Could not send the crash report.",
+	    3000);
+}
+
 /* exported function documented in framebuffer/wii_update.h */
 void wii_update_prompt(void)
 {
 	char status[64];
 
-	if (!started)
-		return;
 	/* The same flags libnsfb's SDL surface uses: its own INPUT_InitEx()
 	 * later is then a no-op, and it still applies its button settings. */
 	INPUT_InitEx(INPUT_INIT_NO_KEYBOARD | INPUT_INIT_NO_MOUSE);
+	offer_crash_report();
+
+	if (!started)
+		return;
 
 	if (WIIUPDATE_State() == WIIUPDATE_CHECKING) {
 		u64 start = gettime();
