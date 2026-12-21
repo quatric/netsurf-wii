@@ -54,7 +54,8 @@ if [ ! -f "$UPDATE_DIR/Makefile" ]; then
 	echo "Missing wii/libwiiupdate: run git submodule update --init" >&2
 	exit 1
 fi
-make -C "$UPDATE_DIR"
+# NetSurf links devkitPro's libogc, not the libogc2 the library defaults to.
+make -C "$UPDATE_DIR" LIBOGC="$DEVKITPRO/libogc"
 case "${GITHUB_REF:-}" in
 refs/tags/*) APP_VERSION=$GITHUB_REF_NAME ;;
 *) APP_VERSION=$(sed -n 's:.*<version>\(.*\)</version>.*:\1:p' "$SCRIPT_DIR/meta.xml") ;;
