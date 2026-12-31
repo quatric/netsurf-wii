@@ -6,7 +6,7 @@ SOURCE_DIR="$SCRIPT_DIR/.deps/input/libwupc"
 PREFIX="$SCRIPT_DIR/.deps/input/prefix"
 REVISION=24145b35dbc2c1950f6f48079d577acc7efb0c4d
 LIBINPUT_DIR="$SCRIPT_DIR/.deps/input/libinput-wii"
-LIBINPUT_REVISION=226df940c34d255e15d500da4bfae52d94d8bd82
+LIBINPUT_REVISION=328236c02054243b42fff4dd5ed1d2dcba8fa359
 
 . "$SCRIPT_DIR/env.sh"
 
@@ -42,8 +42,8 @@ if [ "$(git -C "$LIBINPUT_DIR" rev-parse HEAD)" != "$LIBINPUT_REVISION" ]; then
 	git -C "$LIBINPUT_DIR" checkout --detach "$LIBINPUT_REVISION"
 	make -C "$LIBINPUT_DIR" clean
 fi
-make -C "$LIBINPUT_DIR" WITH_WUPC=1 PORTLIBS="$PREFIX"
+make -C "$LIBINPUT_DIR" WITH_WUPC=1 PORTLIBS="$PREFIX" LIBOGC="$DEVKITPRO/libogc"
 cp "$LIBINPUT_DIR/lib/libinput-wii.a" "$PREFIX/lib/libinput-wii.a"
-cp "$LIBINPUT_DIR/include/input_wii.h" "$PREFIX/include/input_wii.h"
+cp "$LIBINPUT_DIR/include/input_wii.h" "$LIBINPUT_DIR/include/input_printer.h" "$PREFIX/include/"
 
 echo "Installed Wii U Pro Controller support and libinput-wii in $PREFIX"

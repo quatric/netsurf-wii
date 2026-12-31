@@ -10,10 +10,19 @@ mbedTLS packages maintained by rw-r-r-0644 for HTTPS.
 The resulting application is under `wii/dist/apps/netsurf/`. Copy that whole
 directory to `sd:/apps/netsurf/` and start it from the Homebrew Channel. The
 CA bundle, Messages catalogue, CSS, and built-in pages must remain beside
-`boot.dol`. With a USB keyboard, Ctrl+P exports the current page to
-`sd:/apps/netsurf/netsurf.pdf`. Open
+`boot.dol`. Ctrl+P opens the print screen, which can also export the
+current page to `sd:/apps/netsurf/netsurf.pdf`. Open
 `file:///sd:/apps/netsurf/js-smoke.html` for a small JavaScript/DOM diagnostic
 page.
+
+## Printing
+
+Ctrl+P, or the Print button at the bottom right, opens the print screen: pick a
+network printer (or type its IP address), color or black and white, paper,
+copies and pages, then Print. The page is printed as laid out on screen, scaled
+to the paper's width; a line at the foot of a sheet can be split across two.
+"Save as PDF" on the same screen writes `sd:/apps/netsurf/netsurf.pdf`, which
+Ctrl+P used to do directly.
 
 ## Controls
 
@@ -24,8 +33,8 @@ hot-plugged, so they may be connected before or after NetSurf starts.
 - USB keyboard: text entry, browser shortcuts, arrows, Home/End, Page Up/Down,
   function keys, and modifier keys work normally, and held keys repeat.
   Characters follow the layout libogc picks from the Wii's system language, or
-  from a `wiikbd.map` file at the root of the SD card. Ctrl+P writes the
-  current page to `sd:/apps/netsurf/netsurf.pdf`.
+  from a `wiikbd.map` file at the root of the SD card. Ctrl+P opens the
+  print screen.
 - USB mouse: relative motion moves the browser pointer; left, middle, and
   right buttons map to the corresponding browser buttons; the wheel scrolls.
 - Wii Remote: aim with IR; A and B are left and right click. The D-pad sends
