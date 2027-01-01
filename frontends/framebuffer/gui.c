@@ -79,6 +79,13 @@
 #include "framebuffer/fetch.h"
 #include "framebuffer/bitmap.h"
 #include "framebuffer/local_history.h"
+#if defined(GEKKO)
+#include "framebuffer/wii_print.h"
+/* the Print button, wide enough for its word */
+#define FB_PRINT_WIDTH(furniture) ((furniture) * 3)
+#else
+#define FB_PRINT_WIDTH(furniture) 0
+#endif
 #include "framebuffer/corewindow.h"
 
 
@@ -970,6 +977,26 @@ fb_export_pdf(struct gui_window *gw)
 #endif
 
 
+#if defined(GEKKO)
+static void
+fb_show_print(struct gui_window *gw)
+{
+#if defined(WITH_PDF_EXPORT)
+	wii_print_show(gw, fbtk, fb_export_pdf);
+#else
+	wii_print_show(gw, fbtk, NULL);
+#endif
+}
+
+static int
+fb_print_click(fbtk_widget_t *widget, fbtk_callback_info *cbi)
+{
+	if (cbi->event->type == NSFB_EVENT_KEY_UP)
+		fb_show_print(cbi->context);
+	return 0;
+}
+#endif
+
 static int
 fb_browser_window_input(fbtk_widget_t *widget, fbtk_callback_info *cbi)
 {
@@ -1098,11 +1125,11 @@ fb_browser_window_input(fbtk_widget_t *widget, fbtk_callback_info *cbi)
 			modifier |= FBTK_MOD_LCTRL;
 			break;
 
-#if defined(GEKKO) && defined(WITH_PDF_EXPORT)
+#if defined(GEKKO)
 		case NSFB_KEY_p:
 			if (modifier & FBTK_MOD_RCTRL ||
 					modifier & FBTK_MOD_LCTRL) {
-				fb_export_pdf(gw);
+				fb_show_print(gw);
 				break;
 			}
 			fallthrough;
@@ -1859,11 +1886,23 @@ create_normal_browser_window(struct gui_window *gw, int furniture_width)
 	NSLOG(netsurf, INFO, "status bar %p at %d,%d", gw->status,
 	      fbtk_get_absx(gw->status), fbtk_get_absy(gw->status));
 
+#if defined(GEKKO)
+	/* a button for those without a keyboard's Ctrl+P */
+	gw->print = fbtk_create_text_button(gw->window,
+			fbtk_get_width(gw->window) - furniture_width -
+					FB_PRINT_WIDTH(furniture_width),
+			fbtk_get_height(gw->window) - furniture_width,
+			FB_PRINT_WIDTH(furniture_width), furniture_width,
+			FB_FRAME_COLOUR, FB_COLOUR_BLACK,
+			fb_print_click, gw);
+	fbtk_set_text(gw->print, "Print");
+#endif
+
 	/* create horizontal scrollbar */
 	gw->hscroll = fbtk_create_hscroll(gw->window,
 					  statusbar_width,
 					  fbtk_get_height(gw->window) - furniture_width,
-					  fbtk_get_width(gw->window) - statusbar_width - furniture_width,
+					  fbtk_get_width(gw->window) - statusbar_width - furniture_width - FB_PRINT_WIDTH(furniture_width),
 					  furniture_width,
 					  FB_SCROLL_COLOUR,
 					  FB_FRAME_COLOUR,
@@ -1961,8 +2000,16 @@ resize_normal_browser_window(struct gui_window *gw, int furniture_width,
 			statusbar_width, furniture_width);
 	fbtk_reposition_hscroll(gw->hscroll,
 			statusbar_width, height - furniture_width,
-			width - statusbar_width - furniture_width,
+			width - statusbar_width - furniture_width -
+					FB_PRINT_WIDTH(furniture_width),
 			furniture_width);
+#if defined(GEKKO)
+	fbtk_set_pos_and_size(gw->print,
+			width - furniture_width -
+					FB_PRINT_WIDTH(furniture_width),
+			height - furniture_width,
+			FB_PRINT_WIDTH(furniture_width), furniture_width);
+#endif
 	fbtk_set_pos_and_size(gw->bottom_right,
 			width - furniture_width, height - furniture_width,
 			furniture_width, furniture_width);

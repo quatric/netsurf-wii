@@ -46,6 +46,7 @@ struct gui_window {
 	struct fbtk_widget_s *browser;
 	struct fbtk_widget_s *toolbar;
 	struct fbtk_widget_s *bottom_right;
+	struct fbtk_widget_s *print; /**< Wii: opens the print screen */
 
 	int throbber_index;
 
