@@ -44,6 +44,6 @@ if [ "$(git -C "$LIBINPUT_DIR" rev-parse HEAD)" != "$LIBINPUT_REVISION" ]; then
 fi
 make -C "$LIBINPUT_DIR" WITH_WUPC=1 PORTLIBS="$PREFIX" LIBOGC="$DEVKITPRO/libogc"
 cp "$LIBINPUT_DIR/lib/libinput-wii.a" "$PREFIX/lib/libinput-wii.a"
-cp "$LIBINPUT_DIR/include/input_wii.h" "$LIBINPUT_DIR/include/input_printer.h" "$PREFIX/include/"
+cp "$LIBINPUT_DIR/include/input_wii.h" "$LIBINPUT_DIR/include/input_printer.h" "$LIBINPUT_DIR/include/input_ext.h" "$LIBINPUT_DIR/include/input_toys.h" "$PREFIX/include/"
 
 echo "Installed Wii U Pro Controller support and libinput-wii in $PREFIX"
